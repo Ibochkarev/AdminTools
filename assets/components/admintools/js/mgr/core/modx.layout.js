@@ -41,7 +41,7 @@
                 config.showTree = true;
             }
             var activeTab = 0;
-            var region = (typeof sideBarRegion !== 'undefined' && sideBarRegion) ? sideBarRegion : 'east';
+            var region = (typeof sideBarRegion !== 'undefined' && sideBarRegion) ? sideBarRegion : 'west';
 
             return {
                 region: region,
@@ -77,6 +77,10 @@
                 }],
                 getState: function () {
                     return { collapsed: this.collapsed, width: this.width };
+                },
+                listeners: {
+                    beforestatesave: this.onBeforeSaveState,
+                    scope: this
                 }
             };
         }
